@@ -1,0 +1,49 @@
+Using integrator: TetrahedronIntegrator
+NonLinearFrequencyDescriptor(from 0.000 to 81.024 eV, 94 points)
+Nonperiodic BCs:  [False False  True]
+Using integrator: TetrahedronIntegrator
+NonLinearFrequencyDescriptor(from 0.000 to 81.024 eV, 94 points)
+Nonperiodic BCs:  [False False  True]
+Using integrator: TetrahedronIntegrator
+
+Sat Dec 19 09:48:05 2026
+Calculating drude chi0 with:
+    Number of frequency points:94
+    Plasma frequency decay rate: 0.1 eV
+
+    Ground state adapter containing:
+    Number of spins: 1
+    Number of kpoints: 2916
+    Number of irreducible kpoints: 271
+    Number of completely occupied states: 20
+    Number of partially occupied states: 21
+    Occupied states memory: 26.91650390625 M / cpu
+
+Symmetries of q_c:
+    Direct symmetries (Uq -> q): 12
+    Indirect symmetries (TUq -> q): 12
+In total 24 allowed symmetries.
+
+  ( 1  1  0)  ( 1  1  0)  ( 1  0  0)  ( 1  0  0)  ( 0  1  0)  ( 0  1  0)
+  ( 0 -1  0)  ( 0 -1  0)  ( 0  1  0)  ( 0  1  0)  (-1 -1  0)  (-1 -1  0)
+  ( 0  0  1)  ( 0  0 -1)  ( 0  0  1)  ( 0  0 -1)  ( 0  0  1)  ( 0  0 -1)
+
+  ( 0 -1  0)  ( 0 -1  0)  (-1  0  0)  (-1  0  0)  (-1 -1  0)  (-1 -1  0)
+  (-1  0  0)  (-1  0  0)  ( 1  1  0)  ( 1  1  0)  ( 1  0  0)  ( 1  0  0)
+  ( 0  0  1)  ( 0  0 -1)  ( 0  0  1)  ( 0  0 -1)  ( 0  0  1)  ( 0  0 -1)
+
+  (-1 -1  0)  (-1 -1  0)  (-1  0  0)  (-1  0  0)  ( 0 -1  0)  ( 0 -1  0)
+  ( 0  1  0)  ( 0  1  0)  ( 0 -1  0)  ( 0 -1  0)  ( 1  1  0)  ( 1  1  0)
+  ( 0  0 -1)  ( 0  0  1)  ( 0  0 -1)  ( 0  0  1)  ( 0  0 -1)  ( 0  0  1)
+
+  ( 0  1  0)  ( 0  1  0)  ( 1  0  0)  ( 1  0  0)  ( 1  1  0)  ( 1  1  0)
+  ( 1  0  0)  ( 1  0  0)  (-1 -1  0)  (-1 -1  0)  (-1  0  0)  (-1  0  0)
+  ( 0  0 -1)  ( 0  0  1)  ( 0  0 -1)  ( 0  0  1)  ( 0  0 -1)  ( 0  0  1)
+
+271 groups of equivalent kpoints. 90.70644718792867% reduction.
+
+11.056446075439453s |----------------------------------------| Time: 3.241s
+Plasma frequency:
+[[1.21-0.j 0.  +0.j 0.  +0.j]
+ [0.  +0.j 1.21-0.j 0.  +0.j]
+ [0.  +0.j 0.  +0.j 0.  +0.j]]

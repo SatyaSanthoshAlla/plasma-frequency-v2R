@@ -1,0 +1,314 @@
+  __  _  _
+ | _ |_)|_||  |
+ |__||  | ||/\| - 26.11.0
+
+User:   ???@vm
+Date:   Sat Dec 19 09:08:31 2026
+Arch:   x86_64
+Pid:    538
+CWD:    /root/claude-science-work/user-b98d692c/dft_NbSe2
+units:  Angstrom and eV
+cores:  4
+OpenMP: True
+
+Versions:
+  Python: 3.14.11
+  ASE:    3.30.0
+  Numpy:  2.5.5
+  Scipy:  1.18.1
+  Libxc:  7.2.1
+
+Paths:
+  gpaw:  /root/.claude-science/cc/b98d692c4574a80e/compute.envs/gen/2e9a04251e11690c89549b2acad89b291cacf601bab49288ae9c26256c14c75c/lib/python3.14/site-packages/gpaw
+  _gpaw: /root/.claude-science/cc/b98d692c4574a80e/compute.envs/gen/2e9a04251e11690c89549b2acad89b291cacf601bab49288ae9c26256c14c75c/lib/python3.14/site-packages/
+        _gpaw.cpython-314-x86_64-linux-gnu.so
+  ase:   /root/.claude-science/cc/b98d692c4574a80e/compute.envs/gen/2e9a04251e11690c89549b2acad89b291cacf601bab49288ae9c26256c14c75c/lib/python3.14/site-packages/ase
+  numpy: /root/.claude-science/cc/b98d692c4574a80e/compute.envs/gen/2e9a04251e11690c89549b2acad89b291cacf601bab49288ae9c26256c14c75c/lib/python3.14/site-packages/numpy
+  scipy: /root/.claude-science/cc/b98d692c4574a80e/compute.envs/gen/2e9a04251e11690c89549b2acad89b291cacf601bab49288ae9c26256c14c75c/lib/python3.14/site-packages/scipy
+
+Git-hashes:
+
+OMP_NUM_THREADS: 1
+
+
+Environment variables:
+  GPAW_CPUPY:          False
+  GPAW_DEBUG:          False
+  GPAW_MPI_BACKEND:    cgpaw
+  GPAW_MPI_OPTIONS:    None
+  GPAW_NO_C_EXTENSION: False
+  GPAW_NO_GPU_MPI:     False
+  GPAW_TRACE:          False
+  GPAW_USE_GPUS:       False
+
+Input parameters:
+  mode=PW(ecut=800.0),
+  kpts=MonkhorstPack(density=12.0, gamma=True),
+  occupations=Occupations(name='fermi-dirac', width=0.05),
+  spinpol=False,
+  xc=XC(name='PBE')
+Distributing density over all 4 cores
+
+Diagonalizing LCAO Hamiltonian
+Converting LCAO to pw mode
+                     
+                     
+                     
+                     
+            Se       
+                     
+       Nb            
+                     
+            Se       
+                     
+                     
+                     
+                     
+
+Atoms  # Å, Bohr magnetons
+|   | symbol |        x |        y |         z |    initial magnetic moments |
+|---|--------|----------|----------|-----------|-----------------------------|
+| 0 |     Nb | 0.000000 | 0.000000 |  9.177724 | ( 0.0000,  0.0000,  0.0000) |
+| 1 |     Se | 1.735765 | 1.002144 | 10.854062 | ( 0.0000,  0.0000,  0.0000) |
+| 2 |     Se | 1.735765 | 1.002144 |  7.501385 | ( 0.0000,  0.0000,  0.0000) |
+
+
+Unit cell  # Å
+| periodic |         x |        y |         z |   lengths |     angles |
+|----------|-----------|----------|-----------|-----------|------------|
+|      yes |  3.471530 | 0.000000 |  0.000000 |  3.471530 |  90.000000 |
+|      yes | -1.735765 | 3.006433 |  0.000000 |  3.471530 |  90.000000 |
+|       no |  0.000000 | 0.000000 | 18.355448 | 18.355448 | 120.000000 |
+
+
+Number of symmetries: 12
+Symmetry operations  # r_c * U_cc + t_c -> r_c
+|    | kind |            matrix            |
+|----|------|------------------------------|
+|  0 |  σ   |  1, 1, 0,  0,-1, 0,  0, 0, 1 |
+|  1 |  C2  |  1, 1, 0,  0,-1, 0,  0, 0,-1 |
+|  2 |  E   |  1, 0, 0,  0, 1, 0,  0, 0, 1 |
+|  3 |  σ   |  1, 0, 0,  0, 1, 0,  0, 0,-1 |
+|  4 |  C3  |  0, 1, 0, -1,-1, 0,  0, 0, 1 |
+|  5 |  S3  |  0, 1, 0, -1,-1, 0,  0, 0,-1 |
+|  6 |  σ   |  0,-1, 0, -1, 0, 0,  0, 0, 1 |
+|  7 |  C2  |  0,-1, 0, -1, 0, 0,  0, 0,-1 |
+|  8 |  σ   | -1, 0, 0,  1, 1, 0,  0, 0, 1 |
+|  9 |  C2  | -1, 0, 0,  1, 1, 0,  0, 0,-1 |
+| 10 |  C3  | -1,-1, 0,  1, 0, 0,  0, 0, 1 |
+| 11 |  S3  | -1,-1, 0,  1, 0, 0,  0, 0,-1 |
+
+BZ-sampling:
+  Number of BZ points: 676
+  Number of IBZ points: 70
+
+  Monkhorst-Pack size: [26, 26, 1]
+  Monkhorst-Pack shift: [0.019230769230769232, 0.019230769230769232, 0.0]
+
+K-points  # in reciprocal-cell coordinates
+|     |                                coordinates |     weight |
+|-----|--------------------------------------------|------------|
+|   0 | (  0.00000000,   0.00000000,   0.00000000) | 0.00147929 |
+|   1 | (  0.03846154,   0.00000000,   0.00000000) | 0.00887574 |
+|   2 | (  0.07692308,  -0.03846154,   0.00000000) | 0.00887574 |
+|   3 | (  0.07692308,   0.00000000,   0.00000000) | 0.00887574 |
+|   4 | (  0.11538462,  -0.03846154,   0.00000000) | 0.01775148 |
+|   5 | (  0.11538462,   0.00000000,   0.00000000) | 0.00887574 |
+|   6 | (  0.15384615,  -0.07692308,   0.00000000) | 0.00887574 |
+|   7 | (  0.15384615,  -0.03846154,   0.00000000) | 0.01775148 |
+|   8 | (  0.15384615,   0.00000000,   0.00000000) | 0.00887574 |
+|   9 | (  0.19230769,  -0.07692308,   0.00000000) | 0.01775148 |
+| ... |                                            |            |
+|  69 | (  0.50000000,   0.50000000,   0.00000000) | 0.00443787 |
+
+Plane wave coefficients: 9892
+Cutoff: 800.0 eV
+
+Spin-components: 1 (collinear spins)
+Bands:           19
+Projectors:      16
+Spin-degeneracy: 2
+Datatype:        complex128
+
+Memory:
+  Storage: CPU
+  Wave functions: 207_118_240 bytes (51_779_560 per core)
+  Projectors: 250_722_080 bytes (62_680_520 per core)
+
+Parallelization:
+  kpt/spin: 4
+  domain:   1
+  band:     1
+
+Density:
+  Valence electrons: 25.0
+  Components: 1
+  Grid points: [ 24  24 120]
+  Charge: 0.0  # |e|
+
+Potential:
+  Grid points: [ 24  24 120]
+
+species:
+  Nb:
+    name:    Niobium
+    id:      2c58cec662e8907f1eddae40307d1f1e
+    Z:       41.0
+    valence: 13
+    core:    28
+    charge:  0.0  # [|e|]
+    file:    /root/.claude-science/cc/b98d692c4574a80e/compute.envs/gen/2e9a04251e11690c89549b2acad89b291cacf601bab49288ae9c26256c14c75c/lib/python3.14/site-packages/gpaw_data/setups/Nb.PBE.gz
+    compensation charges:
+      type: gauss
+      rc: 0.40  # [Å]
+      lmax: 2
+    cutoffs:
+      filter: 2.35  # [Å]
+      core: 1.51  # [Å]
+    projectors
+    | kind |    occ | energy [eV] | rcut [Å] |
+    |------|--------|-------------|----------|
+    |   4s |  2.000 |     -58.361 |    1.323 |
+    |   5s |  1.000 |      -3.980 |    1.323 |
+    |   4p |  6.000 |     -34.526 |    1.323 |
+    |   5p |  0.000 |      -1.111 |    1.323 |
+    |   4d |  4.000 |      -3.041 |    1.244 |
+    |    d |        |      24.171 |    1.244 |
+  
+    Using partial waves for Nb as LCAO basis
+
+  Se:
+    name:    Selenium
+    id:      2336a0774a38175ff9db42ee3890f88a
+    Z:       34.0
+    valence: 6
+    core:    28
+    charge:  0.0  # [|e|]
+    file:    /root/.claude-science/cc/b98d692c4574a80e/compute.envs/gen/2e9a04251e11690c89549b2acad89b291cacf601bab49288ae9c26256c14c75c/lib/python3.14/site-packages/gpaw_data/setups/Se.PBE.gz
+    compensation charges:
+      type: gauss
+      rc: 0.27  # [Å]
+      lmax: 2
+    cutoffs:
+      filter: 1.77  # [Å]
+      core: 2.67  # [Å]
+    projectors
+    | kind |    occ | energy [eV] | rcut [Å] |
+    |------|--------|-------------|----------|
+    |   4s |  2.000 |     -17.277 |    0.847 |
+    |   4p |  4.000 |      -6.512 |    1.005 |
+    |    s |        |       9.935 |    0.847 |
+    |    p |        |      20.699 |    1.005 |
+    |    d |        |       0.000 |    0.847 |
+  
+    Using partial waves for Se as LCAO basis
+
+Reference energy: -236113.212050  # eV
+
+eigensolver:
+  PPCG
+  Converge bands: occupied
+  niter=2
+  
+density mixing:
+  MSR1-Mixer
+  Pratt-step length: 0.05
+  Maximum mixing coefficient: 0.75
+  Old densities: 10
+  SVD Regularization: 0.005
+  Good broyden scale: 1.0
+  Trust region scale: 1.0
+  Backstep threshold: 4.0
+  History deletion threshold: 6.0
+  Fourier metric: weight=20.0, sigma=0.015
+  
+occupation numbers:
+  Fermi-Dirac:
+    width: 0.0500  # eV
+  
+
+poisson solver:
+  ecut: 6400.0  # eV
+
+xc functional:
+  name: PBE with 2 nearest neighbor stencil
+
+Initialization done in: 7.971 s
+
+convergence criteria:
+- Maximum [total energy] change in last 3 cyles: 0.0005 eV / valence electron
+- Maximum integral of absolute [dens]ity residual: 1e-06 electrons / valence electron
+- Maximum integral of absolute [eigenst]ate residual squared: 4e-08 eV^2 / valence electron
+maximum number of iterations: 333
+
+SCF iterations
+|iter     |     time |      energy | eigst |  dens |
+|---------|----------|-------------|-------|-------|
+|iter:   1| 09:08:43 |  -21.353193 | -0.00 |       |
+|iter:   2| 09:08:46 |  -20.874579 | -1.74 | -0.97 |
+|iter:   3| 09:08:50 |  -19.959851 | -1.08 | -1.04 |
+|iter:   4| 09:08:54 |  -19.938845 | -2.22 | -1.49 |
+|iter:   5| 09:08:57 |  -19.941665 | -2.71 | -1.82 |
+|iter:   6| 09:09:00 |  -19.937737c| -3.29 | -2.17 |
+|iter:   7| 09:09:04 |  -19.937618c| -4.33 | -2.85 |
+|iter:   8| 09:09:08 |  -19.937617c| -5.22 | -3.48 |
+|iter:   9| 09:09:11 |  -19.937617c| -6.02 | -4.24 |
+|iter:  10| 09:09:15 |  -19.937617c| -6.70 | -4.77 |
+|iter:  11| 09:09:18 |  -19.937617c| -7.45c| -5.40 |
+|iter:  12| 09:09:20 |  -19.937617c| -7.81c| -5.76 |
+|iter:  13| 09:09:22 |  -19.937617c| -8.07c| -6.38c|
+
+Converged in 13 steps
+SCF loop duration: 42.892 s (3.299 s/step)
+Energy contributions relative to reference atoms: (reference = -236113.212050)
+
+Energy contributions:
+  Kinetic:           14.843215
+  Coulomb:          -20.631237
+  Zero:              -0.099879
+  External:           0.000000
+  Xc:               -14.038052
+  Entropy:           -0.023330
+  Spinorbit:          0.000000
+  -----------------------------
+  Free energy:      -19.949282
+  Extrapolated:     -19.937617
+
+dipole moment: (-2.534368, -13.204355, 0.000137)  # |e|*Ang
+
+
+Fermi level: -1.228
+Eigenvalues  # (at kpt = [0.000, 0.000, 0.000])
+| band index |      eig [eV] | occ [0-2] |
+|------------|---------------|-----------|
+|          0 |       -56.276 |     2.000 |
+|        ... |               |           |
+|          4 |       -14.766 |     2.000 |
+|          5 |       -13.791 |     2.000 |
+|          6 |        -6.031 |     2.000 |
+|          7 |        -3.051 |     2.000 |
+|          8 |        -3.051 |     2.000 |
+|          9 |        -2.577 |     2.000 |
+|         10 |        -2.079 |     2.000 |
+|         11 |        -2.079 |     2.000 |
+|         12 |        -0.609 |     0.000 |
+|         13 |         1.726 |     0.000 |
+|         14 |         1.726 |     0.000 |
+|         15 |         1.917 |     0.000 |
+|         16 |         1.917 |     0.000 |
+|         17 |         3.372 |     0.000 |
+|         18 |         4.189 |     0.000 |
+
+
+No gap
+No difference between direct/indirect transitions
+vacuum-level: 4.311  # V
+# Writing to NbSe2_gs.gpw (mode='')
+
+
+timing:  # [seconds]
+  Total: 141.300  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Init:    7.970  # ━━━
+  SCF:    42.892  # ━━━━━━━━━━━━━━━━━╸
+
+Max RSS: 650.672  # MiB

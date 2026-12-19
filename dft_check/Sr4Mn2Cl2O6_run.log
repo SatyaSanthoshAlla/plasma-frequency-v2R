@@ -1,0 +1,6 @@
+symmorphic point operations used by GPAW: 8
+[    2146 s] ground state done
+non-SCF: kpts [np.int64(24), np.int64(24), 1], nbands 80, n_valence 120.0
+[    5787 s] dense non-SCF done
+[    5828 s] Drude tensor done
+{"plasmafrequency_x": 3.3876819691790376, "plasmafrequency_y": 3.3876819691790376}

@@ -1,0 +1,47 @@
+\begin{table*}[!t]
+\centering
+\caption{Top three monolayer candidates for each of the seven plasmonic applications among the 1323 screened monolayers
+(DFT values from C2DB where available, otherwise CH-GNN-96 predictions; Src.).
+A material qualifies when both $\hbar\wPx$ and $\hbar\wPy$ lie in the range obtained from Eq.~\eqref{eq:res}
+for the application's photon-energy window, with $\bar{\varepsilon}=1$, $10~\mathrm{nm}\leq W\leq10~\mu\mathrm{m}$ and $|A|<0.1$
+(anisotropic row: $|A|\geq0.2$). Candidates are ranked by lowest $E_{\mathrm{hull}}$, then $|A|$ (highest for the anisotropic row),
+then DFT before ML, then lowest heat of formation. $W$ is the range of resonator widths (nm; k = $10^3$) that places the
+resonance inside the window. All candidates lie within $E_{\mathrm{hull}}\leq0.2$~eV/atom.}
+\label{tab:apptop}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{p{2.3cm} l c c c c c c p{5.0cm}}
+\toprule
+Application & Monolayer & Src. & $E_\mathrm{hull}$ (eV/atom) & $\hbar\wPx$ (\wunit) & $\hbar\wPy$ (\wunit) & $|A|$ & $W$ (nm) & Window and use \\
+\midrule
+\multirow{3}{2.3cm}{Photodetectors} & Sc$_{4}$F$_{2}$N$_{3}$ & DFT & 0.000 & 8.93 & 8.93 & 0.000 & 16.3--102 & \multirow{3}{5.0cm}{1.0--2.5 $\mu$m (0.50--1.24 eV): near/short-wave IR detection. 741 candidates.} \\
+ & Ti$_{2}$NF$_{2}$ & DFT & 0.000 & 9.44 & 9.44 & 0.000 & 18.2--114 &  \\
+ & Y$_{4}$F$_{2}$N$_{3}$ & DFT & 0.000 & 9.50 & 9.50 & 0.000 & 18.4--115 &  \\
+\midrule
+\multirow{3}{2.3cm}{Infrared biosensing} & Sc$_{4}$F$_{2}$N$_{3}$ & DFT & 0.000 & 8.93 & 8.93 & 0.000 & 147--1.63\,k & \multirow{3}{5.0cm}{3--10 $\mu$m (0.12--0.41 eV): molecular vibrational fingerprints (SEIRA). 819 candidates.} \\
+ & Ti$_{2}$NF$_{2}$ & DFT & 0.000 & 9.44 & 9.44 & 0.000 & 164--1.82\,k &  \\
+ & Y$_{4}$F$_{2}$N$_{3}$ & DFT & 0.000 & 9.50 & 9.50 & 0.000 & 166--1.84\,k &  \\
+\midrule
+\multirow{3}{2.3cm}{SPR sensors} & Sc$_{4}$F$_{2}$N$_{3}$ & DFT & 0.000 & 8.93 & 8.93 & 0.000 & 10--13.2 & \multirow{3}{5.0cm}{600--900 nm (1.38--2.07 eV): refractive-index sensing. Marginal: needs $W$ close to 10 nm. 233 candidates.} \\
+ & Ti$_{2}$NF$_{2}$ & DFT & 0.000 & 9.44 & 9.44 & 0.000 & 10--14.7 &  \\
+ & Y$_{4}$F$_{2}$N$_{3}$ & DFT & 0.000 & 9.50 & 9.50 & 0.000 & 10--14.9 &  \\
+\midrule
+\multirow{3}{2.3cm}{Modulators} & Sc$_{4}$F$_{2}$N$_{3}$ & DFT & 0.000 & 8.93 & 8.93 & 0.000 & 28--39.1 & \multirow{3}{5.0cm}{1.31--1.55 $\mu$m (0.80--0.95 eV): telecom electro-optic modulation. 600 candidates.} \\
+ & Ti$_{2}$NF$_{2}$ & DFT & 0.000 & 9.44 & 9.44 & 0.000 & 31.3--43.7 &  \\
+ & Y$_{4}$F$_{2}$N$_{3}$ & DFT & 0.000 & 9.50 & 9.50 & 0.000 & 31.7--44.3 &  \\
+\midrule
+\multirow{3}{2.3cm}{THz metamaterials} & Sr$_{3}$Mn$_{2}$Cl$_{2}$O$_{5}$ & DFT & 0.000 & 6.77 & 6.77 & 0.000 & 8.4\,k--10\,k & \multirow{3}{5.0cm}{1--10 THz (4.1--41 meV): THz filters, absorbers and modulators. 567 candidates.} \\
+ & Sr$_{3}$Mn$_{2}$Br$_{2}$O$_{5}$ & DFT & 0.000 & 5.17 & 5.17 & 0.000 & 4.9\,k--10\,k &  \\
+ & Zr$_{3}$C$_{2}$F$_{2}$ & DFT & 0.000 & 2.85 & 2.85 & 0.000 & 1.49\,k--10\,k &  \\
+\midrule
+\multirow{3}{2.3cm}{In-plane anisotropic} & Pd$_{2}$Se$_{2}$Cl$_{2}$ & DFT & 0.000 & 1.94 & 13.83 & 0.754 & -- & \multirow{3}{5.0cm}{$|A|\geq0.2$, both axes $\geq1$~\wunit: polarization-resolved detection, directional plasmons. Drude response only, so not hyperbolic. 329 candidates.} \\
+ & Co$_{2}$Se$_{2}$Cl$_{2}$ & DFT & 0.000 & 1.34 & 9.48 & 0.752 & -- &  \\
+ & Co$_{2}$Se$_{2}$Br$_{2}$ & DFT & 0.000 & 1.52 & 8.26 & 0.688 & -- &  \\
+\midrule
+\multirow{3}{2.3cm}{Light harvesting} & Ti$_{2}$NF$_{2}$ & DFT & 0.000 & 9.44 & 9.44 & 0.000 & 10--10.2 & \multirow{3}{5.0cm}{400--750 nm (1.65--3.10 eV): solar visible. Marginal: only the red edge is reached at $W\approx10$ nm. 85 candidates.} \\
+ & Y$_{4}$F$_{2}$N$_{3}$ & DFT & 0.000 & 9.50 & 9.50 & 0.000 & 10--10.4 &  \\
+ & Zr$_{2}$CF$_{2}$ & DFT & 0.000 & 9.54 & 9.54 & 0.000 & 10--10.5 &  \\
+\bottomrule
+\end{tabular}
+\end{table*}

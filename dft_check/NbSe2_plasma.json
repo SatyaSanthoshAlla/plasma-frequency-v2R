@@ -1,0 +1,42 @@
+{
+  "structure": "1NbSe2-1.cif",
+  "settings": {
+    "structure": "1NbSe2-1.cif",
+    "tag": "NbSe2",
+    "ecut": 800.0,
+    "gs_density": 12.0,
+    "nscf_density": 20.0,
+    "nbands": 20,
+    "symprec": 0.03,
+    "spinpol": false
+  },
+  "cell_height_A": 18.355447505506287,
+  "plasmafreq_vv_Ha2": [
+    [
+      0.004314782656706116,
+      -1.7030607900432772e-19,
+      0.0
+    ],
+    [
+      -1.7030607900432772e-19,
+      0.00431478265670612,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      2.2973119874856975e-27
+    ]
+  ],
+  "plasmafreq_3D_eV_diag": [
+    1.7874344562265945,
+    1.7874344562265951,
+    1.3042494213390027e-12
+  ],
+  "plasmafrequency_x": 5.414989467565978,
+  "plasmafrequency_y": 5.41498946756598,
+  "plasmafrequency_xx_diag": 5.414989467565978,
+  "plasmafrequency_yy_diag": 5.41498946756598,
+  "units": "eV \u00c5^0.5 (x,y = ascending eigenvalues, as C2DB)",
+  "wall_time_s": 141.29754376411438
+}

@@ -1,0 +1,159 @@
+Distributing density over all 4 cores
+
+Diagonalizing LCAO Hamiltonian
+Converting LCAO to pw mode
+convergence criteria:
+- Maximum integral of absolute [eigenst]ate residual squared: 4e-08 eV^2 / valence electron
+maximum number of iterations: 333
+
+SCF iterations
+|iter     |     time |      energy | eigst |  dens |
+|---------|----------|-------------|-------|-------|
+|iter:   1| 10:24:42 |             | +1.16 |       |
+|iter:   2| 10:25:15 |             | +0.42 |       |
+|iter:   3| 10:25:48 |             | +0.24 |       |
+|iter:   4| 10:26:24 |             | +0.06 |       |
+|iter:   5| 10:26:58 |             | -0.37 |       |
+|iter:   6| 10:27:32 |             | -0.70 |       |
+|iter:   7| 10:28:06 |             | -0.94 |       |
+|iter:   8| 10:28:41 |             | -1.23 |       |
+|iter:   9| 10:29:15 |             | -1.58 |       |
+|iter:  10| 10:29:52 |             | -2.10 |       |
+|iter:  11| 10:30:28 |             | -2.52 |       |
+|iter:  12| 10:31:02 |             | -2.83 |       |
+|iter:  13| 10:31:40 |             | -3.26 |       |
+|iter:  14| 10:32:15 |             | -3.65 |       |
+|iter:  15| 10:32:49 |             | -4.03 |       |
+|iter:  16| 10:33:23 |             | -4.39 |       |
+|iter:  17| 10:33:59 |             | -4.68 |       |
+|iter:  18| 10:34:34 |             | -5.02 |       |
+|iter:  19| 10:35:08 |             | -5.31 |       |
+|iter:  20| 10:35:39 |             | -5.62 |       |
+|iter:  21| 10:36:07 |             | -5.92 |       |
+|iter:  22| 10:36:33 |             | -6.20 |       |
+|iter:  23| 10:36:54 |             | -6.47 |       |
+|iter:  24| 10:37:15 |             | -6.77 |       |
+|iter:  25| 10:37:33 |             | -7.03 |       |
+|iter:  26| 10:37:53 |             | -7.33 |       |
+|iter:  27| 10:38:10 |             | -7.60c|       |
+SCF steps: 27
+  __  _  _
+ | _ |_)|_||  |
+ |__||  | ||/\| - 26.11.0
+
+User:   ???@vm
+Date:   Wed Dec 16 10:38:10 2026
+Arch:   x86_64
+Pid:    2444
+CWD:    /root/claude-science-work/user-b98d692c/dft_HfSi2As4
+units:  Angstrom and eV
+cores:  4
+OpenMP: True
+
+Versions:
+  Python: 3.14.11
+  ASE:    3.30.0
+  Numpy:  2.5.5
+  Scipy:  1.18.1
+  Libxc:  7.2.1
+
+Paths:
+  gpaw:  /root/.claude-science/cc/b98d692c4574a80e/compute.envs/gen/2e9a04251e11690c89549b2acad89b291cacf601bab49288ae9c26256c14c75c/lib/python3.14/site-packages/gpaw
+  _gpaw: /root/.claude-science/cc/b98d692c4574a80e/compute.envs/gen/2e9a04251e11690c89549b2acad89b291cacf601bab49288ae9c26256c14c75c/lib/python3.14/site-packages/
+        _gpaw.cpython-314-x86_64-linux-gnu.so
+  ase:   /root/.claude-science/cc/b98d692c4574a80e/compute.envs/gen/2e9a04251e11690c89549b2acad89b291cacf601bab49288ae9c26256c14c75c/lib/python3.14/site-packages/ase
+  numpy: /root/.claude-science/cc/b98d692c4574a80e/compute.envs/gen/2e9a04251e11690c89549b2acad89b291cacf601bab49288ae9c26256c14c75c/lib/python3.14/site-packages/numpy
+  scipy: /root/.claude-science/cc/b98d692c4574a80e/compute.envs/gen/2e9a04251e11690c89549b2acad89b291cacf601bab49288ae9c26256c14c75c/lib/python3.14/site-packages/scipy
+
+Git-hashes:
+
+OMP_NUM_THREADS: 1
+
+
+Environment variables:
+  GPAW_CPUPY:          False
+  GPAW_DEBUG:          False
+  GPAW_MPI_BACKEND:    cgpaw
+  GPAW_MPI_OPTIONS:    None
+  GPAW_NO_C_EXTENSION: False
+  GPAW_NO_GPU_MPI:     False
+  GPAW_TRACE:          False
+  GPAW_USE_GPUS:       False
+
+Input parameters:
+  mode=PW(ecut=800.0),
+  convergence={'bands': -4},
+  gpts=array([ 25,  25, 224]),
+  kpts=MonkhorstPack(size=[np.int64(42), np.int64(42), 1], gamma=True),
+  nbands=40,
+  occupations=Occupations(name='fermi-dirac', width=0.05),
+  parallel={},
+  spinpol=False,
+  xc=XC(name='PBE')
+Initialization done in: 0.000 s
+
+convergence criteria:
+- Maximum integral of absolute [eigenst]ate residual squared: 4e-08 eV^2 / valence electron
+maximum number of iterations: 333
+
+SCF iterations
+|iter     |     time |      energy | eigst |  dens |
+|---------|----------|-------------|-------|-------|
+|iter:   1| 10:38:27 |             | -7.87c|       |
+
+Converged in 1 steps
+SCF loop duration: 16.816 s (16.816 s/step)
+Energy contributions relative to reference atoms: (reference = -671670.698176)
+
+Energy contributions:
+  Kinetic:           58.418968
+  Coulomb:          -56.713596
+  Zero:              -0.520525
+  External:           0.000000
+  Xc:               -39.967058
+  Entropy:           -0.011016
+  Spinorbit:          0.000000
+  -----------------------------
+  Free energy:      -38.793227
+  Extrapolated:     -38.787719
+
+dipole moment: (-6.855233, -11.873612, -0.000343)  # |e|*Ang
+
+
+Fermi level: -0.483
+Eigenvalues  # (at kpt = [-0.000, -0.000, 0.000])
+| band index |      eig [eV] | occ [0-2] |
+|------------|---------------|-----------|
+|          0 |       -62.751 |     2.000 |
+|        ... |               |           |
+|         10 |        -3.633 |     2.000 |
+|         11 |        -2.590 |     2.000 |
+|         12 |        -2.590 |     2.000 |
+|         13 |        -2.041 |     2.000 |
+|         14 |        -2.041 |     2.000 |
+|         15 |        -1.961 |     2.000 |
+|         16 |        -1.903 |     2.000 |
+|         17 |        -1.903 |     2.000 |
+|         18 |        -0.131 |     0.002 |
+|         19 |         0.286 |     0.000 |
+|         20 |         0.286 |     0.000 |
+|         21 |         0.404 |     0.000 |
+|         22 |         0.771 |     0.000 |
+|         23 |         0.898 |     0.000 |
+|         24 |         0.898 |     0.000 |
+|         25 |         2.045 |     0.000 |
+|        ... |               |           |
+|         39 |         6.305 |     0.000 |
+
+
+No gap
+No difference between direct/indirect transitions
+vacuum-level: 4.037  # V
+# Writing to HfSi2As4_es_plasma.gpw (mode='all')
+
+
+timing:  # [seconds]
+  Total: 33.289  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SCF:   16.816  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╸
+
+Max RSS: 1711.336  # MiB

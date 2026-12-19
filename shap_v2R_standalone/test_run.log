@@ -1,0 +1,164 @@
+/tmp/venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+================================================================================
+C2DB PLASMA FREQUENCY HYBRID GNN V5 | device: cpu | seeds: [44]
+================================================================================
+index.csv: 12,494 rows x 88 cols
+Materials with >=1 plasma target: 2,771
+  Plasma frequency (x) [eV Å0.5]: valid=2,760 zero=856 positive=1,904 mean=3.7210 max=19.2330
+  Plasma frequency (y) [eV Å0.5]: valid=2,729 zero=855 positive=1,874 mean=4.4794 max=19.2540
+
+Feature availability on plasma dataset:
+                                 Feature  Missing_frac
+             Energy above hull [eV/atom]      0.000000
+             Heat of formation [eV/atom]      0.000000
+                     Band gap (PBE) [eV]      0.000000
+               Metal flag (gap<=0.05 eV)      0.000000
+                   Gap indirectness [eV]      0.000722
+              Direct band gap (PBE) [eV]      0.000722
+     Out-of-plane dipole [e Å/unit cell]      0.002526
+Space group number (bulk in AA-stacking)      0.003248
+                       Number of species      0.005774
+                         Number of atoms      0.007939
+                           Thickness [Å]      0.009744
+                      Layer group number      0.011187
+                       Vacuum level [eV]      0.014435
+      Fermi level wrt. vacuum (PBE) [eV]      0.014796
+                     Unit cell area [Å2]      0.019127
+        Interband polarizability (y) [Å]      0.020931
+        Interband polarizability (z) [Å]      0.024179
+                   Atoms per area [1/Å2]      0.027066
+        Interband polarizability (x) [Å]      0.031757
+              Total magnetic moment [μB]      0.602671
+                  |Magnetic moment| [μB]      0.602671
+              |Magnetic moment| per atom      0.606279
+              CBM wrt. vacuum (PBE) [eV]      0.655720
+              VBM wrt. vacuum (PBE) [eV]      0.657885
+v2-R: interband polarizability (x, y, z) removed from the inputs
+v2-R: added Inversion symmetry (yes=1), Magnetic anisotropy energy, xz [meV/unit cell], Total energy per atom [eV]
+
+Selected 19 features (<= 35% missing; 3 engineered)
+CIF files found: 12,340
+Matched CIFs: 2,770 | missing: 1
+
+Building / loading graphs...
+  processed 500/2,770
+  processed 1,000/2,770
+  processed 1,500/2,770
+  processed 2,000/2,770
+  processed 2,500/2,770
+  processed 2,770/2,770
+Graphs OK: 2,770 | failed: 0
+SPLIT_MODE=random: 31.4% of test materials share a formula with a training material (use C2DB_SPLIT=group for a stricter test).
+
+Split -> train 1,938 | val 415 | test 417
+  train: X 1929 labelled / 1331 positive | Y 1909 labelled / 1311 positive
+  val: X 414 labelled / 285 positive | Y 409 labelled / 280 positive
+  test: X 416 labelled / 287 positive | Y 410 labelled / 282 positive
+Added 9 composition features -> 28 base tabular features
+Tabular dim = 28 (28 features + 0 missing flags, 2 signed-log)
+Batch shape check passed.
+Train active rate X/Y: 0.690 / 0.687
+CH-GNN-96 (Compact Hybrid GNN) | graph embedding 32 (was 192) + tabular encoder 64 (was 128) = fusion input 96 (was 448) | tabular inputs 28 | model parameters: 211,749
+
+================================================================================
+TRAINING
+================================================================================
+[seed 44] reused checkpoint (best epoch 34).
+
+Isotropic lattices in train: 1309 | X≈Y (within 2%) among metals: isotropic 0.946 vs other 0.035
+
+================================================================================
+GRADIENT-BOOSTING ENSEMBLE BASELINE
+================================================================================
+GBM inputs: 28 tabular descriptors
+GBM ensemble fitted (3 configs/axis); test model refit on train+val.
+X/Y symmetry on isotropic lattices: val MAE 0.91993 -> 0.91802 => ENABLED (270 val rows affected)
+
+Blend chosen on VALIDATION only:
+  X: GNN weight 0.3 | gating 'hard' | val MAE 0.87246
+  Y: GNN weight 0.3 | gating 'hard' | val MAE 0.96740
+
+================================================================================
+FINAL VALIDATION
+================================================================================
+  GNN ensemble (soft)          mean MAE 1.07221
+      X: N=414 MAE=1.01393 RMSE=1.71249 R2=0.7609 | Acc=0.9662 F1=0.9754 | positive-only MAE=1.38719 R2=0.6002
+      Y: N=409 MAE=1.13050 RMSE=1.96724 R2=0.7604 | Acc=0.9658 F1=0.9749 | positive-only MAE=1.53524 R2=0.5298
+  GNN ensemble (hard)          mean MAE 1.06029
+      X: N=414 MAE=1.00738 RMSE=1.70501 R2=0.7630 | Acc=0.9662 F1=0.9754 | positive-only MAE=1.38719 R2=0.6002
+      Y: N=409 MAE=1.11320 RMSE=1.94551 R2=0.7656 | Acc=0.9658 F1=0.9749 | positive-only MAE=1.53524 R2=0.5298
+  GBM baseline (soft)          mean MAE 0.95101
+      X: N=414 MAE=0.89345 RMSE=1.40305 R2=0.8395 | Acc=0.9783 F1=0.9842 | positive-only MAE=1.25124 R2=0.7015
+      Y: N=409 MAE=1.00856 RMSE=1.62109 R2=0.8373 | Acc=0.9804 F1=0.9857 | positive-only MAE=1.42668 R2=0.6463
+  FINAL (val-selected blend)   mean MAE 0.91802
+      X: N=414 MAE=0.87103 RMSE=1.36205 R2=0.8487 | Acc=0.9734 F1=0.9806 | positive-only MAE=1.23137 R2=0.7047
+      Y: N=409 MAE=0.96501 RMSE=1.59510 R2=0.8424 | Acc=0.9804 F1=0.9857 | positive-only MAE=1.38013 R2=0.6557
+
+================================================================================
+FINAL TEST
+================================================================================
+  GNN ensemble (soft)          mean MAE 1.08475
+      X: N=416 MAE=1.04372 RMSE=1.69342 R2=0.7871 | Acc=0.9591 F1=0.9706 | positive-only MAE=1.40896 R2=0.6641
+      Y: N=410 MAE=1.12578 RMSE=1.84554 R2=0.8044 | Acc=0.9585 F1=0.9701 | positive-only MAE=1.48306 R2=0.6511
+  GNN ensemble (hard)          mean MAE 1.09126
+      X: N=416 MAE=1.05008 RMSE=1.69617 R2=0.7864 | Acc=0.9591 F1=0.9706 | positive-only MAE=1.40896 R2=0.6641
+      Y: N=410 MAE=1.13244 RMSE=1.84943 R2=0.8036 | Acc=0.9585 F1=0.9701 | positive-only MAE=1.48306 R2=0.6511
+  GBM baseline (soft)          mean MAE 0.99284
+      X: N=416 MAE=0.93629 RMSE=1.49361 R2=0.8344 | Acc=0.9639 F1=0.9740 | positive-only MAE=1.29746 R2=0.7073
+      Y: N=410 MAE=1.04939 RMSE=1.66379 R2=0.8410 | Acc=0.9610 F1=0.9717 | positive-only MAE=1.45306 R2=0.6678
+  FINAL (val-selected blend)   mean MAE 0.94552
+      X: N=416 MAE=0.89735 RMSE=1.42009 R2=0.8503 | Acc=0.9615 F1=0.9722 | positive-only MAE=1.24750 R2=0.7288
+      Y: N=410 MAE=0.99369 RMSE=1.58514 R2=0.8557 | Acc=0.9634 F1=0.9736 | positive-only MAE=1.37111 R2=0.7004
+
+Summary saved: /tmp/c2db/plasma_chgnn96_v2r_random_summary.json
+
+Anisotropy A = (x-y)/(x+y) on TEST (rows where both true axes are active):
+  N: 281
+  MAE: 0.04482
+  RMSE: 0.10566
+  R2: 0.79129
+  MAE_baseline_zero: 0.11595
+  MAE_baseline_train_mean: 0.16302
+  frac_true_isotropic(|A|<0.02): 0.70463
+  -> compare MAE with the two baselines; if it barely beats 'zero', R2 is misleading.
+Predictions saved: /tmp/c2db/plasma_test_predictions_chgnn96_v2r_random.csv
+
+================================================================================
+HYBRID SHAP
+================================================================================
+SHAP model reproduces the hybrid test predictions: max |diff| = 4.77e-07
+SHAP computed for 417 test materials in 52s
+
+Mean |SHAP| (eV Å^0.5):
+                                                omega_p_x  omega_p_y
+Direct band gap (PBE) [eV]                         0.8777     1.0577
+Band gap (PBE) [eV]                                0.8270     0.8841
+Crystal structure                                  0.3445     0.3809
+Metal flag (gap<=0.05 eV)                          0.3102     0.3465
+Thickness [Å]                                      0.2396     0.3353
+Unit cell area [Å2]                                0.2099     0.1728
+Comp: max valence e-                               0.1756     0.1896
+Vacuum level [eV]                                  0.1744     0.1542
+Inversion symmetry (yes=1)                         0.1216     0.1898
+Gap indirectness [eV]                              0.1311     0.1534
+Magnetic anisotropy energy, xz [meV/unit cell]     0.1199     0.1493
+Comp: valence e- per atom                          0.1393     0.1298
+Space group number (bulk in AA-stacking)           0.1289     0.0988
+Heat of formation [eV/atom]                        0.0984     0.1190
+Layer group number                                 0.1192     0.0948
+Energy above hull [eV/atom]                        0.1113     0.0852
+Atoms per area [1/Å2]                              0.0879     0.1030
+Comp: electronegativity spread                     0.0804     0.0860
+Fermi level wrt. vacuum (PBE) [eV]                 0.0642     0.0963
+Comp: mean group                                   0.0694     0.0858
+Total energy per atom [eV]                         0.0774     0.0767
+Comp: valence e- per area [1/Å2]                   0.0707     0.0737
+Number of atoms                                    0.0621     0.0802
+Comp: valence e- per cell                          0.0606     0.0783
+Comp: mean period                                  0.0640     0.0744
+Comp: d-block fraction                             0.0575     0.0734
+Comp: mean covalent radius [Å]                     0.0764     0.0345
+Number of species                                  0.0365     0.0489
+Out-of-plane dipole [e Å/unit cell]                0.0142     0.0192
+SHAP outputs saved to: /tmp/c2db/shap_v2R_standalone

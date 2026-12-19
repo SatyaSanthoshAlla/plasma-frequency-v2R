@@ -1,0 +1,99 @@
+/usr/local/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+================================================================================
+C2DB PLASMA FREQUENCY HYBRID GNN V5 | device: cpu | seeds: [44]
+================================================================================
+index.csv: 12,494 rows x 88 cols
+Materials with >=1 plasma target: 2,771
+  Plasma frequency (x) [eV Å0.5]: valid=2,760 zero=856 positive=1,904 mean=3.7210 max=19.2330
+  Plasma frequency (y) [eV Å0.5]: valid=2,729 zero=855 positive=1,874 mean=4.4794 max=19.2540
+
+Feature availability on plasma dataset:
+                                 Feature  Missing_frac
+             Energy above hull [eV/atom]      0.000000
+             Heat of formation [eV/atom]      0.000000
+                     Band gap (PBE) [eV]      0.000000
+               Metal flag (gap<=0.05 eV)      0.000000
+                   Gap indirectness [eV]      0.000722
+              Direct band gap (PBE) [eV]      0.000722
+     Out-of-plane dipole [e Å/unit cell]      0.002526
+Space group number (bulk in AA-stacking)      0.003248
+                       Number of species      0.005774
+                         Number of atoms      0.007939
+                           Thickness [Å]      0.009744
+                      Layer group number      0.011187
+                       Vacuum level [eV]      0.014435
+      Fermi level wrt. vacuum (PBE) [eV]      0.014796
+                     Unit cell area [Å2]      0.019127
+        Interband polarizability (y) [Å]      0.020931
+        Interband polarizability (z) [Å]      0.024179
+                   Atoms per area [1/Å2]      0.027066
+        Interband polarizability (x) [Å]      0.031757
+              Total magnetic moment [μB]      0.602671
+                  |Magnetic moment| [μB]      0.602671
+              |Magnetic moment| per atom      0.606279
+              CBM wrt. vacuum (PBE) [eV]      0.655720
+              VBM wrt. vacuum (PBE) [eV]      0.657885
+v2-NP: interband polarizability (x, y, z) removed from the inputs
+
+Selected 16 features (<= 35% missing; 3 engineered)
+CIF files found: 12,340
+Matched CIFs: 2,770 | missing: 1
+
+Building / loading graphs...
+  processed 500/2,770
+  processed 1,000/2,770
+  processed 1,500/2,770
+  processed 2,000/2,770
+  processed 2,500/2,770
+  processed 2,770/2,770
+Graphs OK: 2,770 | failed: 0
+SPLIT_MODE=random: 31.4% of test materials share a formula with a training material (use C2DB_SPLIT=group for a stricter test).
+
+Split -> train 1,938 | val 415 | test 417
+  train: X 1929 labelled / 1331 positive | Y 1909 labelled / 1311 positive
+  val: X 414 labelled / 285 positive | Y 409 labelled / 280 positive
+  test: X 416 labelled / 287 positive | Y 410 labelled / 282 positive
+Added 9 composition features -> 25 base tabular features
+Tabular dim = 25 (25 features + 0 missing flags, 2 signed-log)
+Batch shape check passed.
+Train active rate X/Y: 0.690 / 0.687
+CH-GNN-96 (Compact Hybrid GNN) | graph embedding 32 (was 192) + tabular encoder 64 (was 128) = fusion input 96 (was 448) | tabular inputs 25 | model parameters: 211,557
+
+================================================================================
+TRAINING
+================================================================================
+[seed 44] reused checkpoint (best epoch 40).
+
+Isotropic lattices in train: 1309 | X≈Y (within 2%) among metals: isotropic 0.946 vs other 0.035
+
+================================================================================
+GRADIENT-BOOSTING ENSEMBLE BASELINE
+================================================================================
+GBM inputs: 25 tabular descriptors
+GBM ensemble fitted (3 configs/axis); test model refit on train+val.
+
+Grouped K-fold CV of the GBM ensemble (same descriptors, no GNN):
+  CV fold 1/5: MAE X 0.9422 Y 1.0743
+  CV fold 2/5: MAE X 1.0530 Y 1.1213
+  CV fold 3/5: MAE X 0.9732 Y 1.0830
+  CV fold 4/5: MAE X 0.8855 Y 0.9707
+  CV fold 5/5: MAE X 0.8860 Y 0.9358
+  CV MAE X 0.9480 +/- 0.0624 | Y 1.0370 +/- 0.0711
+  candidate Total energy per atom [eV]                         missing 1.9%
+  candidate Magnetic anisotropy energy, xz [meV/unit cell]     missing 0.2%
+  candidate Magnetic anisotropy energy, yz [meV/unit cell]     missing 0.6%
+  candidate Vacuum level shift                                 missing 0.1%
+  candidate Magnetic (yes=1)                                   missing 0.0%
+  candidate Inversion symmetry (yes=1)                         missing 0.3%
+  candidate Dynamically stable (yes=1)                         missing 0.8%
+  candidate 2D Bravais type (code)                             missing 2.7%
+
+GBM validation MAE with the 25 inputs: 1.0062
+step 1: Inversion symmetry (yes=1) 0.9710 | Total energy per atom 0.9755 | Magnetic anisotropy energy,  0.9760 | Magnetic anisotropy energy,  0.9851 | 2D Bravais type (code) 0.9886 | Magnetic (yes=1) 0.9945 | Dynamically stable (yes=1) 0.9957 | Vacuum level shift 1.0123
+  -> add 'Inversion symmetry (yes=1)' (val MAE 0.9710)
+step 2: Magnetic anisotropy energy,  0.9650 | Magnetic anisotropy energy,  0.9704 | Dynamically stable (yes=1) 0.9721 | Total energy per atom 0.9780 | Vacuum level shift 0.9801 | Magnetic (yes=1) 0.9847 | 2D Bravais type (code) 0.9912
+  -> add 'Magnetic anisotropy energy, xz [meV/unit cell]' (val MAE 0.9650)
+step 3: Total energy per atom 0.9510 | Dynamically stable (yes=1) 0.9630 | Magnetic anisotropy energy,  0.9633 | 2D Bravais type (code) 0.9648 | Vacuum level shift 0.9655 | Magnetic (yes=1) 0.9666
+  -> add 'Total energy per atom [eV]' (val MAE 0.9510)
+CHOSEN: ['Inversion symmetry (yes=1)', 'Magnetic anisotropy energy, xz [meV/unit cell]', 'Total energy per atom [eV]']
