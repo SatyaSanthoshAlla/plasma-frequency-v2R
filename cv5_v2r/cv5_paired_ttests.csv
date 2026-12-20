@@ -1,7 +1,0 @@
-metric,comparison,mean_diff (other - hybrid),std_diff,t,p_two_sided,hybrid_better_folds
-mean_MAE,Hybrid vs GNN,0.1377,0.0742,4.152,0.0142,5/5
-mean_MAE,Hybrid vs GBM,-0.0083,0.0352,-0.531,0.6238,3/5
-mean_RMSE,Hybrid vs GNN,0.2651,0.1219,4.865,0.0082,5/5
-mean_RMSE,Hybrid vs GBM,-0.0181,0.0525,-0.772,0.4834,2/5
-mean_R2,Hybrid vs GNN,-0.0619,0.0305,-4.541,0.0105,5/5
-mean_R2,Hybrid vs GBM,0.0038,0.0114,0.753,0.4935,2/5
