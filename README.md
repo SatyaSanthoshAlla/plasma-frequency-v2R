@@ -4,12 +4,13 @@ Private archive of the final v2-R hybrid model (CH-GNN-96 graph network + GBM), 
 
 ## Layout
 - `data/c2db/` : how to get the C2DB input data (`index.csv` and `cif/`), which is not included here.
-- `FINAL_v2R_publish/` : final notebooks, standalone prediction/screening scripts, trained checkpoint, 5-fold CV models, unlabelled predictions.
+- `FINAL_v2R_publish/` : final notebooks, standalone prediction/screening scripts, trained checkpoint, 5-fold CV models, and the paper's unlabelled predictions and screening (w_y = 0.4: 222 screened, 187 candidates, Table III). See its README for which paper numbers the files reproduce.
 - `*.ipynb` (root) : v2-R training, 5-fold CV and SHAP notebooks.
 - `artifacts/` : trained checkpoint, scripts bundle, and the cached crystal graphs (split into 90 MB parts, see below). `artifacts/README.txt` explains how to reload without retraining.
 - `cv5_v2r/`, `cv5_v2r_grouped/` : random and formula-grouped 5-fold CV results and fold models.
 - `parity_plots_v2R*/`, `shap_v2R*/`, `figures/` : figures.
-- `screening/`, `unlabelled/`, `rerun_2026-12-16/` : application screening and unlabelled predictions (incl. the 16 Dec seed-44 rerun).
+- `screening/` : full application screening outputs (w_y = 0.4, as in the paper).
+- `rerun_2026-12-16/` : 16 Dec seed-44 rerun, with w_y = 0.3 and 0.4 predictions and screening for comparison.
 - `dft_check/` : GPAW DFT spot-checks of predicted candidates vs ML.
 - `magnetic_check/`, `csv_check/`, `literature/` : supporting checks.
 - `cells/` : standalone Python cells used in the work.
