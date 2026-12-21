@@ -1,0 +1,96 @@
+{
+  "gating": "hard",
+  "validation": {
+    "X": {
+      "N": 414,
+      "MAE": 1.0043270587921143,
+      "RMSE": 1.5574450550215282,
+      "R2": 0.8022187948226929,
+      "Acc": 0.9782608695652174,
+      "F1": 0.9841269841269841
+    },
+    "Y": {
+      "N": 409,
+      "MAE": 1.1302378177642822,
+      "RMSE": 1.8092783215245711,
+      "R2": 0.797292947769165,
+      "Acc": 0.980440097799511,
+      "F1": 0.985663082437276
+    },
+    "mean_MAE": 1.0672824382781982
+  },
+  "test": {
+    "X": {
+      "N": 416,
+      "MAE": 1.0611927509307861,
+      "RMSE": 1.6576933419767166,
+      "R2": 0.796019434928894,
+      "Acc": 0.9663461538461539,
+      "F1": 0.9757785467128027
+    },
+    "Y": {
+      "N": 410,
+      "MAE": 1.169897198677063,
+      "RMSE": 1.8458191850290784,
+      "R2": 0.804356575012207,
+      "Acc": 0.9707317073170731,
+      "F1": 0.9788732394366197
+    },
+    "mean_MAE": 1.1155449748039246
+  },
+  "n_train": 1938,
+  "n_val": 415,
+  "n_test": 417,
+  "features": [
+    "Energy above hull [eV/atom]",
+    "Heat of formation [eV/atom]",
+    "Band gap (PBE) [eV]",
+    "Direct band gap (PBE) [eV]",
+    "Fermi level wrt. vacuum (PBE) [eV]",
+    "Number of atoms",
+    "Number of species",
+    "Layer group number",
+    "Space group number (bulk in AA-stacking)",
+    "Thickness [\u00c5]",
+    "Unit cell area [\u00c52]",
+    "Vacuum level [eV]",
+    "Out-of-plane dipole [e \u00c5/unit cell]",
+    "Metal flag (gap<=0.05 eV)",
+    "Gap indirectness [eV]",
+    "Atoms per area [1/\u00c52]",
+    "Inversion symmetry (yes=1)",
+    "Magnetic anisotropy energy, xz [meV/unit cell]",
+    "Total energy per atom [eV]"
+  ],
+  "cv5": {
+    "mean_MAE": {
+      "mean": 1.0537810981273652,
+      "std": 0.018962016865789376
+    },
+    "MAE_X": {
+      "mean": 1.004090178012848,
+      "std": 0.0102088300478826
+    },
+    "RMSE_X": {
+      "mean": 1.5945617183264151,
+      "std": 0.04728896113136302
+    },
+    "R2_X": {
+      "mean": 0.8022875428199768,
+      "std": 0.009608736802969073
+    },
+    "MAE_Y": {
+      "mean": 1.1034720182418822,
+      "std": 0.045539606019598056
+    },
+    "RMSE_Y": {
+      "mean": 1.7703738376269633,
+      "std": 0.07088917635075012
+    },
+    "R2_Y": {
+      "mean": 0.8125893592834472,
+      "std": 0.009957889225513133
+    },
+    "grouped": false
+  }
+}

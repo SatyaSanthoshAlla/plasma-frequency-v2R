@@ -14,7 +14,7 @@ The hybrid model combines a GINE–ANN branch (crystal graph + 28 descriptors) a
 | Fig. 1, hybrid model; Table I, descriptors | `FINAL_v2R_publish/FINAL_CHGNN96_v2R_clean.ipynb` |
 | Table II, Hybrid row (test set) | `FINAL_v2R_publish/FINAL_CHGNN96_v2R_clean.ipynb`, `FINAL_v2R_publish/best_plasma_hybrid_chgnn96_v2r_random_seed44.pt` |
 | Table II, five-fold CV | `FINAL_v2R_publish/CHGNN96_v2R_5fold_CV.ipynb`, `FINAL_v2R_publish/cv5_fold_models/` |
-| Table II, "GBM C2DB descriptors only" | `FINAL_v2R_publish/baselines/gbm_index19_v2R.py` |
+| Table II, "GBM C2DB descriptors only" | `FINAL_v2R_publish/baselines/gbm_index19_v2R.py`; its output (test predictions, per-fold CV, metrics) in `FINAL_v2R_publish/baselines/gbm_index19_v2R_results/` |
 | Table II, "GNN crystal graph only" | `FINAL_v2R_publish/baselines/gnn_graph_only_single.py` |
 | Fig. 3, SHAP analysis | `FINAL_v2R_publish/shap/` |
 | Predictions for the 9,572 unlabelled monolayers | `FINAL_v2R_publish/predict_unlabelled_standalone_v2R.py`, `FINAL_v2R_publish/plasma_predictions_unlabelled_chgnn96_v2r_seed44_wy04.csv` |
