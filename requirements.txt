@@ -1,0 +1,11 @@
+# Versions used for the runs in this repository (Python 3.13).
+# scikit-learn's HistGradientBoosting results can shift slightly between versions.
+numpy==2.5.3
+pandas==3.0.5
+scikit-learn==1.10.0
+scipy
+ase==3.30.0
+torch==2.12.1          # hybrid and graph-network models only; not needed for the GBM baseline or screening
+torch_geometric        # hybrid and graph-network models only
+shap                   # SHAP analysis only
+matplotlib

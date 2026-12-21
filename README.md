@@ -5,14 +5,17 @@ Code, trained model and data behind the paper's hybrid GINE + GBM model for the 
 ## Layout
 - `FINAL_v2R_publish/FINAL_CHGNN96_v2R_clean.ipynb` : hybrid model, training and test evaluation.
 - `FINAL_v2R_publish/CHGNN96_v2R_5fold_CV.ipynb` + `cv5_fold_models/` : 5-fold cross-validation.
-- `FINAL_v2R_publish/baselines/` : the single-branch baselines (GBM on tabular descriptors only, graph network on the crystal graph only).
+- `FINAL_v2R_publish/baselines/gbm_index19_v2R.py` : GBM baseline on the 19 C2DB descriptors only (Table II, GBM row). Needs no PyTorch.
+- `FINAL_v2R_publish/baselines/gnn_graph_only_single.py` : graph-network baseline on the crystal graph only (Table II).
 - `FINAL_v2R_publish/best_plasma_hybrid_chgnn96_v2r_random_seed44.pt` : trained model (seed 44).
 - `FINAL_v2R_publish/predict_unlabelled_standalone_v2R.py` : predictions for the 9,572 unlabelled monolayers.
 - `FINAL_v2R_publish/plasma_predictions_unlabelled_chgnn96_v2r_seed44_wy04.csv` : the paper's predictions for those 9,572 monolayers (w_y = 0.4).
 - `FINAL_v2R_publish/application_screening_MLonly_v2R.py` + `screening_wy04/` : the application screening (Table III): 222 screened, 187 candidates.
 - `FINAL_v2R_publish/shap/` : SHAP analysis code (Fig. 3).
 - `artifacts/graph_cache_parts/` : cached crystal graphs, split into 90 MB parts (optional, saves rebuilding graphs from the CIFs).
+- `data/split_v2R.csv` : train / validation / test assignment and 5-fold CV fold of each of the 2,770 labelled materials (split seed 42).
 - `data/c2db/` : how to get the C2DB input data, which is not included here.
+- `requirements.txt`, `LICENSE` (MIT).
 
 ## Setup
 ```bash
@@ -22,6 +25,12 @@ sha256sum -c artifacts/graph_cache_parts/plasma_graph_cache_00325893.tar.sha256
 tar xf plasma_graph_cache_00325893.tar -C c2db_data/
 export C2DB_ROOT=$PWD/c2db_data
 ```
+
+## Reproduce the GBM baseline (Table II, GBM row)
+```bash
+python FINAL_v2R_publish/baselines/gbm_index19_v2R.py
+```
+Runs in under a minute and prints the test metrics and the 5-fold CV. With scikit-learn 1.10.0 it gives test MAE 1.061 / 1.170 and CV MAE 1.004 ± 0.010 / 1.103 ± 0.046 (x / y); the paper reports 1.061 / 1.159 and 1.001 ± 0.012 / 1.102 ± 0.046. Small differences come from library versions.
 
 ## Reproduce the application screening (Table III: 222 screened, 187 candidates)
 ```bash
