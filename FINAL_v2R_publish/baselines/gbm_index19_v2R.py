@@ -1,7 +1,7 @@
 # ============================================================
 # C2DB PLASMA FREQUENCY -- GBM-ONLY MODEL (v2-R), 19 index.csv DESCRIPTORS ONLY
 # ------------------------------------------------------------
-# The gradient-boosting branch of the CH-GNN-96 v2-R hybrid, run on its own.
+# The HistGBM baseline of Table II ("GBM C2DB descriptors only").
 # Code taken from FINAL_CHGNN96_v2R_clean.ipynb (sections 1-4, 6, 7, 12), with the
 # graph network removed. No PyTorch needed.
 #
@@ -12,13 +12,13 @@
 # Model  : per axis (x, y), an ensemble of 3 HistGradientBoosting configs:
 #          classifier  -> p(plasma frequency > 0)
 #          regressor   -> log1p(magnitude), fitted on positive materials only
-#          prediction  = 1[p >= 0.5] * magnitude ("hard", paper Eq. 6)
+#          prediction  = 1[p >= 0.5] * magnitude ("hard", paper Eq. 5)
 # Split  : stratified random 70/15/15, SEED = 42 (same materials and split as v2-R).
 #          The test-set model is refit on train + validation.
 # CV     : 5-fold CV, KFold(5, shuffle=True, random_state=42), the same folds as the
 #          hybrid 5-fold CV. Set C2DB_CV_GROUPED=1 for formula-grouped folds instead.
 #
-#          Gating is hard by default, 1[p >= 0.5] x magnitude (paper Eq. 6); GBM_GATING=soft uses p x magnitude.
+#          Gating is hard by default, 1[p >= 0.5] x magnitude (paper Eq. 5); GBM_GATING=soft uses p x magnitude.
 # Run    : C2DB_ROOT=/path/to/folder/with/index.csv+cif  python gbm_only_v2R.py
 #          C2DB_CV=0 skips the 5-fold CV.
 # Needs  : numpy, pandas, scikit-learn, ase
@@ -55,7 +55,7 @@ TRAIN_RATIO, VAL_RATIO = 0.70, 0.15
 RUN_CV = os.environ.get("C2DB_CV", "1") == "1"
 CV_GROUPED = os.environ.get("C2DB_CV_GROUPED", "0") == "1"
 CV_FOLDS = 5
-GATING = os.environ.get("GBM_GATING", "hard")   # "hard": 1[p >= 0.5] x magnitude (paper Eq. 6) | "soft": p x magnitude
+GATING = os.environ.get("GBM_GATING", "hard")   # "hard": 1[p >= 0.5] x magnitude (paper Eq. 5) | "soft": p x magnitude
 assert GATING in ("soft", "hard"), GATING
 GBM_REFIT_TRAINVAL = True
 MAX_MISSING_FRACTION = 0.35
